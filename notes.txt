@@ -1,0 +1,69 @@
+
+An input to an LLM guides the sampling distribution of its output
+	
+	^ This means, the input can be anything: text, image, video, audio, etc
+
+Prompt Engineering Workflows:
+
+	- Prompt the pre-trained model
+	- Analyze the inference output
+	- Fine tune your prompt
+
+	This is completely different from old ML workflow of:
+
+	- Obtaining a dataset
+	- Training the model
+	- Evaluating the model on unseet data/examples
+	- Fine-tuning
+
+	Note: One common aspect between traditional ML workflows and LLM workflows is that both have experiment tracking (i.e., tracking the architecture of the model used, any fine-tunings applied on the model, and of course our main dataset versioning which was used for training the model)
+
+Image Segmentation
+
+	Formally, it is the process of assigning labels to each pixel of the input image such that the pixels with same labels share certain common characteristics determined by the model
+
+	There are several categories:
+	- Semantic segmentation (identifying foreground and background)
+	- Instance segmentation (identifying individual objects in the image)
+
+	Segment Anything Model (SAM) - Based on CNN
+
+		This is a foundational model used in:
+		- Image segmentation
+		- Image captioning
+		- Image editing
+
+		Takes in an image along with:
+		- Either a bounding box
+		- Or a set of coordinates on the image
+
+		The image is passed through image-encoder, the box/coordinates are passed through prompt encoder. Then the decoder layer takes both of these inputs and outputs top masks identified in the image as per the box/coordinates
+
+Object Detection
+
+	Here we will use a pipeline of models (i.e. a set of models) to accomplish detection of objects through just a prompt, i.e., we will not explicitly add points or bounding boxes on the image like we did for SAM
+
+	To accomplish this we will use zero-shot object detection model (OWL-ViT) which can detect objects via just text prompts. The output will be a set of bounding boxes which capture the object specified in the prompt.
+
+	Next we will feed this output to SAM to actually identify the object in that bounding box
+
+Image Generation
+
+	Image inpainting: replacing portions of an image with a new image, i.e., image-editing/photoshop
+
+Fine Tuning
+
+	1. Dreambooth: a fine-tuning technique which teaches diffusion models to generate new data with a lot less examples
+
+		The reason why fine-tuning is difficult is because we don't know whether the model can generalize perfectly
+
+		The other challenge is that if we over-do fine-tuning with a few examples too much, the model's performance might degrade too much resulting in other areas (i.e. it thinks all images are like the ones which we provided to it during fine-tuning)
+
+		Internals of dreambooth and why we can fine-tune with less examples: We take a rarely occuring token and pair it with a commonly occuring one to create a new class. Example: "Photo of a Andrew, who is a man, standing" and "Photo of a man playing basketball". We will specifically teach qualities of "Andrew" which we want the model to learn.
+
+		Additionally, we use regularization to avoid the model drifting too much away from the original groundtruth. This is because the model might learn to associate all men with "Andrew"
+
+	2. LoRA (Low Rank Adaptation)
+
+		This is basically an efficient way to fine-tune, not an entirely novel way to fine-tune
+
