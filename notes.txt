@@ -57,7 +57,7 @@ Fine Tuning
 
 		The reason why fine-tuning is difficult is because we don't know whether the model can generalize perfectly
 
-		The other challenge is that if we over-do fine-tuning with a few examples too much, the model's performance might degrade too much resulting in other areas (i.e. it thinks all images are like the ones which we provided to it during fine-tuning)
+		The other challenge is that if we over-do fine-tuning with a few examples too much, the model's performance might degrade too much in other areas (i.e. it thinks all images are like the ones which we provided to it during fine-tuning)
 
 		Internals of dreambooth and why we can fine-tune with less examples: We take a rarely occuring token and pair it with a commonly occuring one to create a new class. Example: "Photo of a Andrew, who is a man, standing" and "Photo of a man playing basketball". We will specifically teach qualities of "Andrew" which we want the model to learn.
 
